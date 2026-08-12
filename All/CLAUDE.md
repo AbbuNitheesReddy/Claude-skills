@@ -4,7 +4,7 @@ Guidance for Claude Code when working in this directory.
 
 ## What This Is
 
-A library of 37 **Claude Code skills** — not an application. There is no build, no test suite, no entry point, no package manifest. Each subdirectory is one self-contained skill, installed by copying the folder into `~/.claude/skills/`.
+A library of 65 **Claude Code skills** — not an application. There is no build, no test suite, no entry point, no package manifest. Each subdirectory is one self-contained skill, installed by copying the folder into `~/.claude/skills/`.
 
 Skills are independent. There are no cross-imports between them.
 
@@ -17,8 +17,13 @@ Skills are independent. There are no cross-imports between them.
 ├── scripts/      # optional — caveman-compress (Python pkg), ui-ux-pro-max
 ├── data/         # optional — ui-ux-pro-max CSV datasets
 ├── rules/        # optional — remotion-video-creation (29 rule files + .tsx assets)
+├── references/   # optional — diagram-maker (SVG template, Excalidraw patterns)
 └── agents/       # optional — lead-intelligence (4 subagent definitions)
 ```
+
+Other one-off companion files: `caveman-compress/SECURITY.md`, `frontend-slides/STYLE_PRESETS.md`, `stitch-design-taste/DESIGN.md` (a reference output, not config), `continuous-learning/config.json` + `evaluate-session.sh` (deprecated skill).
+
+Most skills are a lone `SKILL.md` — the 8 `gsap-*` skills, all the design-taste and imagegen skills, and everything in Engineering Practice.
 
 Executable helpers:
 - `caveman-compress/scripts/` — Python package. Run as `python3 -m scripts <absolute_filepath>` **from the skill directory**.
@@ -65,12 +70,14 @@ No automated checks exist. Before finishing a change:
 
 This directory (`All/`) is one of two skill folders in the repo. The sibling `Main/` is the curated subset the user keeps installed day-to-day and has its own `CLAUDE.md` / `README.md`.
 
-**They are not nested sets.** Six skills exist only in `Main/`: `api-and-interface-design`, `browser-testing-with-devtools`, `debugging-and-error-recovery`, `documentation-and-adrs`, `karpathy-guidelines`, `security-and-hardening`. Before concluding a skill doesn't exist, check both folders.
+`Main/` is currently a **strict subset** of `All/` — all 38 of its skills exist here, and 27 exist only here. The shared 38 are byte-identical today (`diff -rq Main All` reports only the `README.md` / `CLAUDE.md` pair), but they are independent copies: editing one does not update the other. When asked to change a skill that lives in both, say which copy you changed, or change both deliberately.
 
 Do not modify `Main/` when working here unless explicitly asked.
 
 ## Known Notes
 
 - `ui-ux-pro-max/scripts/__pycache__/` is present and there is **no `.gitignore`** anywhere in the repo — compiled `.pyc` files will be committed. Worth adding one.
+- `learned/` is an empty directory (the output target of the deprecated `continuous-learning` skill). It has no `SKILL.md`, is not a skill, and is excluded from the README count.
+- `gsap-frameworks/SKILL.md` points at `examples/vue/`, but no `examples/` directory ships with the skill. Either the examples are missing or the reference is stale.
 - Git currently tracks an older flat layout (skills at repo root), so `git status` reports the pre-restructure files as deleted. The `All/` and `Main/` directories are untracked. Expect a large first commit.
 - `caveman-compress` and `ui-ux-pro-max` both require Python 3 on PATH.

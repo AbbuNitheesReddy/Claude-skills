@@ -4,7 +4,9 @@ Guidance for Claude Code when working in this repository.
 
 ## What This Repo Is
 
-A collection of 16 **Claude Code skills** — not an application. There is no build, no test suite, and no entry point. Each top-level directory is one self-contained skill that gets installed by copying it into `~/.claude/skills/`.
+A collection of 38 **Claude Code skills** — not an application. There is no build, no test suite, and no entry point. Each top-level directory is one self-contained skill that gets installed by copying it into `~/.claude/skills/`.
+
+This is the curated set. The sibling `All/` folder is the full 65-skill library with its own `CLAUDE.md` / `README.md`. `Main/` is currently a **strict subset** — every skill here also exists in `All/`, byte-identical today, but as an independent copy: editing one does not update the other. Say which copy you changed, or change both deliberately. Do not modify `All/` when working here unless explicitly asked.
 
 ## Layout
 
@@ -13,8 +15,13 @@ A collection of 16 **Claude Code skills** — not an application. There is no bu
 ├── SKILL.md          # required — YAML frontmatter + instructions
 ├── README.md         # optional — human-facing docs (caveman* skills only)
 ├── scripts/          # optional — helper code (caveman-compress, ui-ux-pro-max)
-└── data/             # optional — CSV datasets (ui-ux-pro-max only)
+├── data/             # optional — CSV datasets (ui-ux-pro-max only)
+└── references/       # optional — diagram-maker templates
 ```
+
+Other companion files: `caveman-compress/SECURITY.md`, `frontend-slides/STYLE_PRESETS.md`, `stitch-design-taste/DESIGN.md` (a reference output, not config). Most skills — including all 8 `gsap-*`, every design-taste and imagegen skill, and everything under Engineering Practice — are a lone `SKILL.md`.
+
+`learned/` is an empty directory, not a skill: no `SKILL.md`, excluded from the count.
 
 Skills with executable helpers:
 - `caveman-compress/scripts/` — Python package, run as `python3 -m scripts <filepath>` from the skill dir
@@ -43,7 +50,7 @@ Rules observed across the repo:
 ## Working In This Repo
 
 - **Editing a skill**: change only the skill directory in question. Skills are independent; there are no cross-imports.
-- **Adding a skill**: create `<name>/SKILL.md` with valid frontmatter, then add a row to the skills table in `README.md`. The README table is the index — keep it in sync.
+- **Adding a skill**: create `<name>/SKILL.md` with valid frontmatter, then update `README.md` in **two** places — a row in the "Skills at a Glance" table (with a `[name](#name)` anchor) and a `### name` section under the matching category. Table order and section order must stay in sync.
 - **Changing a description**: this changes when the skill fires. Treat it as a behavioral change, not a docs tweak.
 - **Style**: match the surrounding skill's tone. `caveman*` skills are deliberately terse and ungrammatical — that is the feature, do not "fix" the prose.
 
@@ -59,3 +66,5 @@ No automated checks exist. Before finishing a change:
 
 - `ui-ux-pro-max/scripts/__pycache__/` is checked in. Not currently gitignored.
 - `caveman-compress` requires Python 3 on PATH; `ui-ux-pro-max/scripts/search.py` does too.
+- `browser-testing-with-devtools` requires the `chrome-devtools` MCP server; the skill is inert without it.
+- `gsap-frameworks/SKILL.md` points at `examples/vue/`, but no `examples/` directory ships with the skill. Either the examples are missing or the reference is stale.

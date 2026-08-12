@@ -1,6 +1,6 @@
 # Claude Skills
 
-Two [Claude Code](https://claude.com/claude-code) skill libraries in one repo — `Main/`, the curated 16 kept installed day-to-day, and `All/`, the full 37-skill catalogue.
+Two [Claude Code](https://claude.com/claude-code) skill libraries in one repo — `Main/`, the curated 38 kept installed day-to-day, and `All/`, the full 65-skill catalogue.
 
 A **skill** is a folder containing a `SKILL.md` file. Claude reads the skill's `description` and loads the full instructions automatically when your request matches — or you can invoke it explicitly with `/skill-name`.
 
@@ -50,14 +50,16 @@ Don't copy `README.md` or `CLAUDE.md` into `~/.claude/skills/` — only the skil
 
 | Folder | Skills | What it is | Its README |
 |---|---|---|---|
-| [Main/](#main--16-skills) | 16 | Curated set for daily use — practice, architecture, design, decisions, token efficiency | [Main/README.md](Main/README.md) |
-| [All/](#all--37-skills) | 37 | Full catalogue — adds stack patterns, deployment, research, data, video, dashboards | [All/README.md](All/README.md) |
+| [Main/](#main--38-skills) | 38 | Curated set for daily use — practice, architecture, design taste, image generation, GSAP, decisions, token efficiency | [Main/README.md](Main/README.md) |
+| [All/](#all--65-skills) | 65 | Full catalogue — adds agentic workflow, stack patterns, deployment, research, data, video, dashboards | [All/README.md](All/README.md) |
 
-**They are not nested sets.** `All/` is not a superset of `Main/`. Six skills live only in `Main/`: `api-and-interface-design`, `browser-testing-with-devtools`, `debugging-and-error-recovery`, `documentation-and-adrs`, `karpathy-guidelines`, `security-and-hardening`. Check both folders before concluding a skill doesn't exist.
+`Main/` is a **strict subset** of `All/` — every skill in `Main/` also exists in `All/`, with 27 more that live only there. Install one folder or the other, not both.
+
+Each folder's README carries the authoritative skill table with per-skill triggers and descriptions. This page is the map, not the index — it deliberately doesn't duplicate those rows.
 
 ---
 
-## Main — 16 Skills
+## Main — 38 Skills
 
 The set worth keeping installed permanently. Start here: every installed skill costs context on every session, so fewer is usually better.
 
@@ -65,28 +67,21 @@ The set worth keeping installed permanently. Start here: every installed skill c
 cp -r ~/.claude/skills-repo/Main/* ~/.claude/skills/
 ```
 
-| Skill | What it does | How to trigger |
+| Category | Count | Skills |
 |---|---|---|
-| [karpathy-guidelines](Main/README.md#karpathy-guidelines) | Stops Claude from overengineering | `/karpathy-guidelines` |
-| [android-clean-architecture](Main/README.md#android-clean-architecture) | Android/KMP layered architecture | Auto on Android/Kotlin work |
-| [api-and-interface-design](Main/README.md#api-and-interface-design) | Stable, hard-to-misuse interfaces | Auto on API design |
-| [frontend-patterns](Main/README.md#frontend-patterns) | React/Next.js patterns | Auto on React work |
-| [ui-ux-pro-max](Main/README.md#ui-ux-pro-max) | Design system generator + searchable DB | Auto on UI work, or run the CLI |
-| [frontend-slides](Main/README.md#frontend-slides) | HTML presentations, zero deps | "make me a deck" |
-| [security-and-hardening](Main/README.md#security-and-hardening) | Threat model + hardening | Auto on auth/input/secrets |
-| [debugging-and-error-recovery](Main/README.md#debugging-and-error-recovery) | Root-cause debugging process | Auto on test/build failure |
-| [documentation-and-adrs](Main/README.md#documentation-and-adrs) | ADRs and decision records | Auto on architectural decisions |
-| [browser-testing-with-devtools](Main/README.md#browser-testing-with-devtools) | Real-browser verification | Auto on browser work (needs MCP) |
-| [council](Main/README.md#council) | Four-voice debate for hard calls | `/council <decision>` |
-| [team-builder](Main/README.md#team-builder) | Compose + dispatch parallel agents | `/team-builder` |
-| [prompt-optimizer](Main/README.md#prompt-optimizer) | Rewrites your prompt, doesn't run it | `/prompt-optimizer <draft>` |
-| [caveman](Main/README.md#caveman) | ~75% fewer output tokens | `/caveman [level]` |
-| [caveman-review](Main/README.md#caveman-review) | One-line-per-finding code review | `/caveman-review` |
-| [caveman-compress](Main/README.md#caveman-compress) | Shrinks CLAUDE.md to save input tokens | `/caveman-compress <file>` |
+| [Engineering Practice](Main/README.md#engineering-practice) | 6 | karpathy-guidelines, debugging-and-error-recovery, security-and-hardening, api-and-interface-design, documentation-and-adrs, full-output-enforcement |
+| [Architecture & Frontend](Main/README.md#architecture--frontend) | 5 | android-clean-architecture, frontend-patterns, ui-ux-pro-max, frontend-slides, browser-testing-with-devtools |
+| [Design Taste & Visual Systems](Main/README.md#design-taste--visual-systems) | 9 | design-taste-frontend, design-taste-frontend-v1, gpt-taste, high-end-visual-design, minimalist-ui, industrial-brutalist-ui, stitch-design-taste, redesign-existing-projects, diagram-maker |
+| [Image Generation & Image-to-Code](Main/README.md#image-generation--image-to-code) | 4 | brandkit, imagegen-frontend-web, imagegen-frontend-mobile, image-to-code |
+| [GSAP Animation](Main/README.md#gsap-animation) | 8 | gsap-core, gsap-timeline, gsap-scrolltrigger, gsap-react, gsap-frameworks, gsap-plugins, gsap-utils, gsap-performance |
+| [Decision-Making & Orchestration](Main/README.md#decision-making--orchestration) | 3 | council, team-builder, prompt-optimizer |
+| [Token Efficiency](Main/README.md#token-efficiency) | 3 | caveman, caveman-review, caveman-compress |
+
+Per-skill triggers and descriptions: [Main/README.md](Main/README.md#skills-at-a-glance).
 
 ---
 
-## All — 37 Skills
+## All — 65 Skills
 
 The complete library. Use it when you want the whole catalogue and will prune it yourself, or to cherry-pick a skill `Main/` doesn't carry.
 
@@ -94,45 +89,19 @@ The complete library. Use it when you want the whole catalogue and will prune it
 cp -r ~/.claude/skills-repo/All/* ~/.claude/skills/
 ```
 
-| Skill | What it does | How to trigger |
+| Category | Count | Adds beyond `Main/` |
 |---|---|---|
-| [agentic-engineering](All/README.md#agentic-engineering) | Eval-first loop, decomposition, model routing | Auto on agent workflow design |
-| [agent-eval](All/README.md#agent-eval) | Benchmarks coding agents head-to-head | `/agent-eval` |
-| [cavecrew](All/README.md#cavecrew) | When to spawn compressed subagents | "delegate to subagent" |
-| [council](All/README.md#council) | Four-voice debate for hard calls | `/council <decision>` |
-| [team-builder](All/README.md#team-builder) | Compose + dispatch parallel agents | `/team-builder` |
-| [product-capability](All/README.md#product-capability) | PRD intent → capability contract | Auto on PRD/roadmap work |
-| [continuous-learning](All/README.md#continuous-learning) | ⚠️ Deprecated — use v2 | Do not invoke |
-| [caveman](All/README.md#caveman) | ~75% fewer output tokens | `/caveman [level]` |
-| [caveman-review](All/README.md#caveman-review) | One-line-per-finding code review | `/caveman-review` |
-| [caveman-compress](All/README.md#caveman-compress) | Shrinks CLAUDE.md to save input tokens | `/caveman-compress <file>` |
-| [context-budget](All/README.md#context-budget) | Audits what's eating your context window | `/context-budget` |
-| [token-budget-advisor](All/README.md#token-budget-advisor) | Offers a depth choice before answering | "short version" / "token budget" |
-| [cost-aware-llm-pipeline](All/README.md#cost-aware-llm-pipeline) | Model routing + budget caps in your own app | Auto on LLM API code |
-| [prompt-optimizer](All/README.md#prompt-optimizer) | Rewrites your prompt, doesn't run it | `/prompt-optimizer <draft>` |
-| [python-patterns](All/README.md#python-patterns) | Pythonic idioms, PEP 8, type hints | Auto on Python work |
-| [python-testing](All/README.md#python-testing) | pytest, fixtures, mocking, coverage | Auto on Python tests |
-| [tdd-workflow](All/README.md#tdd-workflow) | Enforces tests-first at 80%+ coverage | Auto on new features/bugfixes |
-| [backend-patterns](All/README.md#backend-patterns) | Node/Express/Next.js API layers, DB tuning | Auto on backend work |
-| [nestjs-patterns](All/README.md#nestjs-patterns) | Modules, guards, interceptors, DTOs | Auto on NestJS work |
-| [api-design](All/README.md#api-design) | REST naming, pagination, errors, versioning | Auto on endpoint design |
-| [frontend-patterns](All/README.md#frontend-patterns) | React/Next.js patterns | Auto on React work |
-| [android-clean-architecture](All/README.md#android-clean-architecture) | Android/KMP layered architecture | Auto on Android/Kotlin work |
-| [git-workflow](All/README.md#git-workflow) | Branching, commits, merge vs rebase | Auto on Git strategy questions |
-| [ui-ux-pro-max](All/README.md#ui-ux-pro-max) | Design system generator + searchable DB | Auto on UI work, or run the CLI |
-| [design-system](All/README.md#design-system) | Generates or audits a design system | Auto on styling PRs |
-| [liquid-glass-design](All/README.md#liquid-glass-design) | iOS 26 Liquid Glass material | Auto on SwiftUI/iOS 26 work |
-| [frontend-slides](All/README.md#frontend-slides) | HTML presentations, zero deps | "make me a deck" |
-| [remotion-video-creation](All/README.md#remotion-video-creation) | Video in React — 29 domain rules | Auto on Remotion code |
-| [dashboard-builder](All/README.md#dashboard-builder) | Operator-first Grafana/SigNoz dashboards | "build a dashboard for..." |
-| [deployment-patterns](All/README.md#deployment-patterns) | CI/CD, Docker, rollback, readiness | Auto on deploy work |
-| [api-connector-builder](All/README.md#api-connector-builder) | New integration matching the repo's pattern | "build a Jira connector" |
-| [automation-audit-ops](All/README.md#automation-audit-ops) | Inventories what automation is live/broken | "what automations do I have" |
-| [llm-trading-agent-security](All/README.md#llm-trading-agent-security) | Guardrails for agents with wallet authority | Auto on trading-agent work |
-| [deep-research](All/README.md#deep-research) | Cited multi-source research reports | `/deep-research <topic>` (needs MCP) |
-| [market-research](All/README.md#market-research) | Market sizing, competitors, diligence | Auto on market questions |
-| [lead-intelligence](All/README.md#lead-intelligence) | Lead scoring, warm paths, outreach drafts | "find leads" (needs MCP) |
-| [data-scraper-agent](All/README.md#data-scraper-agent) | Scheduled scraper + LLM enrichment | "monitor X for me" |
+| [Engineering Practice](All/README.md#engineering-practice) | 7 | — (same set, plus browser-testing lives here too) |
+| [Agentic Workflow & Orchestration](All/README.md#agentic-workflow--orchestration) | 7 | agentic-engineering, agent-eval, cavecrew, product-capability, continuous-learning (deprecated) |
+| [Token Efficiency](All/README.md#token-efficiency) | 7 | context-budget, token-budget-advisor, cost-aware-llm-pipeline |
+| [Language & Framework Patterns](All/README.md#language--framework-patterns) | 9 | python-patterns, python-testing, tdd-workflow, backend-patterns, nestjs-patterns, api-design, git-workflow |
+| [Design & Visual Output](All/README.md#design--visual-output) | 15 | design-system, liquid-glass-design, remotion-video-creation, dashboard-builder |
+| [Image Generation & Image-to-Code](All/README.md#image-generation--image-to-code) | 4 | — |
+| [GSAP Animation](All/README.md#gsap-animation) | 8 | — |
+| [Integration, Deployment & Security](All/README.md#integration-deployment--security) | 4 | deployment-patterns, api-connector-builder, automation-audit-ops, llm-trading-agent-security |
+| [Research & Data](All/README.md#research--data) | 4 | deep-research, market-research, lead-intelligence, data-scraper-agent |
+
+That "adds beyond `Main/`" column is the full 27-skill delta. Per-skill triggers and descriptions: [All/README.md](All/README.md#skills-at-a-glance).
 
 ---
 
@@ -148,7 +117,7 @@ Invocation is identical regardless of which folder a skill came from — the fol
 
 Most skills also fire automatically when your request matches their `description` — `frontend-patterns` loads on React work without being named. Each folder's README lists the exact trigger for every skill in its "Skills at a Glance" table.
 
-Two skills need **Python 3** on your PATH: `caveman-compress` and `ui-ux-pro-max`. Four skills in `All/` need MCP servers — see [All/README.md](All/README.md#installation).
+Two skills need **Python 3** on your PATH: `caveman-compress` and `ui-ux-pro-max`. `browser-testing-with-devtools` needs the `chrome-devtools` MCP server in either folder; four more skills in `All/` need MCP servers — see [All/README.md](All/README.md#installation).
 
 ---
 
